@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Loan Predictor</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            text-align: center;
+            width: 600px;
+        }
+
+        .title-box {
+            background-color: #f5e1c0;
+            color: #8b4513;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .form-box {
+            background-color: white;
+            color: black;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+
+        form select,
+        form input[type="number"] {
+            width: 95%;
+            padding: 8px;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+
+        .predict-button {
+            background-color: #f5e1c0;
+            color: black;
+            font-weight: bold;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .predict-button:hover {
+            background-color: #e4c79d;
+        }
+
+        .result-box {
+            background-color: #f5e1c0;
+            color: black;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="title-box">Loan Eligibility Predictor</div>
+        <div class="form-box">
+            <form method="post">
+                Gender:
+                <select name="gender">
+                    <option>Male</option>
+                    <option>Female</option>
+                </select><br>
+
+                Married:
+                <select name="married">
+                    <option>Yes</option>
+                    <option>No</option>
+                </select><br>
+
+                Dependents:
+                <select name="dependents">
+                    <option>0</option>
+                    <option>1</option>
+                    <option>2</option>
+                    <option>3+</option>
+                </select><br>
+
+                Education:
+                <select name="education">
+                    <option>Graduate</option>
+                    <option>Not Graduate</option>
+                </select><br>
+
+                Self Employed:
+                <select name="self_employed">
+                    <option>Yes</option>
+                    <option>No</option>
+                </select><br>
+
+                Applicant Income: <input type="number" name="applicant_income"><br>
+                Coapplicant Income: <input type="number" name="coapplicant_income"><br>
+                Loan Amount: <input type="number" name="loan_amount"><br>
+
+                Loan Term:
+                <select name="loan_term">
+                    <option>360</option>
+                    <option>180</option>
+                    <option>120</option>
+                    <option>240</option>
+                    <option>300</option>
+                </select><br>
+
+                Credit History:
+                <select name="credit_history">
+                    <option>1.0</option>
+                    <option>0.0</option>
+                </select><br>
+
+                Property Area:
+                <select name="property_area">
+                    <option>Urban</option>
+                    <option>Semiurban</option>
+                    <option>Rural</option>
+                </select><br>
+
+                <input class="predict-button" type="submit" value="Predict">
+            </form>
+
+            {% if prediction %}
+                <div class="result-box">
+                    Prediction: {{ prediction }} <br>
+                    Confidence: {{ confidence }}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
